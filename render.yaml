@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: heavy-for-heart
+    runtime: static
+    buildCommand: "echo 'No build step required'"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
